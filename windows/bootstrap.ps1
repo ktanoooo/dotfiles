@@ -8,12 +8,16 @@
 
 $repo = "https://raw.githubusercontent.com/ktanoooo/dotfiles/main"
 
-# Install Chocolatey
-Set-ExecutionPolicy Bypass -Scope Process -Force; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
-
-# Install Chocolatey packages
-$chocoPkgs = (curl "$repo/packages/Chocolateyfile" -UseBasicParsing).Content -split '\s+' | Where-Object { $_ }
-choco install $chocoPkgs -y
+# Install winget packages
+# winget ships with Windows as "App Installer". --no-upgrade leaves anything
+# already installed alone, so this can be re-run safely.
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+    throw 'winget not found. Update "App Installer" from the Microsoft Store, then re-run.'
+}
+$wingetPkgs = (curl "$repo/packages/Wingetfile" -UseBasicParsing).Content -split '\s+' | Where-Object { $_ }
+foreach ($pkg in $wingetPkgs) {
+    winget install --id $pkg --exact --source winget --no-upgrade --silent --accept-package-agreements --accept-source-agreements
+}
 
 # Set WSL2 as default
 wsl --set-default-version 2

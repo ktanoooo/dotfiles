@@ -21,7 +21,7 @@ dotfiles/
 ├── packages/              パッケージ一覧のデータ
 │   ├── Brewfile.darwin
 │   ├── Brewfile.linux     linuxbrew 用
-│   ├── Chocolateyfile
+│   ├── Wingetfile
 │   ├── Cargofile
 │   ├── VSCodefile
 │   └── README.md          自動化できないもの（Chrome 拡張など）
@@ -45,7 +45,7 @@ flowchart TD
     A[管理者 PowerShell] --> B[wsl --install]
     B --> C{{PC 再起動}}
     C --> D[windows/bootstrap.ps1]
-    D --> D1[Chocolatey + Chocolateyfile]
+    D --> D1[winget + Wingetfile]
     D --> D2[Windows Terminal 設定]
     D --> D3[VSCode 設定]
     D --> D4[Scancode Map + AHK]
@@ -139,7 +139,7 @@ rust・gpg・`chsh` まで見る `setup.sh` は、使い捨てのコンテナに
 
 ### 4. スクリプトは薄く、パッケージ一覧はデータに寄せる
 
-`Brewfile` `Cargofile` `Chocolateyfile` `VSCodefile` は宣言的なリスト。
+`Brewfile` `Cargofile` `Wingetfile` `VSCodefile` は宣言的なリスト。
 
 ### 5. `exec` を実行の途中に置かない
 

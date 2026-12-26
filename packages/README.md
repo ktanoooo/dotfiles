@@ -44,4 +44,5 @@ The lists in this directory are read by `setup.sh` at the repository root:
 ./setup.sh install_packages install_cargo_pkgs install_vscode_extensions
 ```
 
-`Chocolateyfile` is Windows only and is read by `windows/bootstrap.ps1`.
+`Wingetfile` is Windows only and is read by `windows/bootstrap.ps1`. It lists
+winget package IDs, one per line.
